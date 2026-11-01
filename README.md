@@ -103,7 +103,7 @@ Retrieve the full content of a Grokipedia page.
 - Title and content (markdown)
 - Citations with URLs
 - Images with captions
-- Metadata (created/updated dates, view count)
+- Metadata (last modified time, view count)
 
 ## Go Library
 
