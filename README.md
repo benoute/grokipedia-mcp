@@ -8,13 +8,37 @@ This project provides:
 - An **MCP server** that exposes Grokipedia functionality as tools for AI assistants
 - A **Go library** (`pkg/grokipedia`) for direct API access in your own applications
 
-## Installation
+## Quick Start
 
-### Prerequisites
+### Option 1: Download Pre-built Binary
 
-- Go 1.23 or later
+Download the latest binary for your platform from [GitHub Releases](https://github.com/benoute/grokipedia-mcp/releases).
+The Linux binaries are static and run on any distribution, Alpine included. The macOS binaries need macOS 13 (Ventura) or later.
 
-### Building from Source
+| Platform     | Binary                         |
+|--------------|--------------------------------|
+| Linux x64    | `grokipedia-mcp-linux-amd64`   |
+| Linux ARM64  | `grokipedia-mcp-linux-arm64`   |
+| macOS x64    | `grokipedia-mcp-darwin-amd64`  |
+| macOS ARM64  | `grokipedia-mcp-darwin-arm64`  |
+
+```bash
+# Make it executable
+chmod +x grokipedia-mcp-*
+
+# Move to your PATH (optional)
+mv grokipedia-mcp-* /usr/local/bin/grokipedia-mcp
+```
+
+### Option 2: Install with Go
+
+Requires Go 1.27+. With Go 1.21–1.26 and the default `GOTOOLCHAIN=auto`, `go` downloads Go 1.27 for you.
+
+```bash
+go install github.com/benoute/grokipedia-mcp/cmd/grokipedia-mcp@latest
+```
+
+### Option 3: Build from Source
 
 ```bash
 git clone https://github.com/benoute/grokipedia-mcp.git
@@ -22,13 +46,7 @@ cd grokipedia-mcp
 make build
 ```
 
-The binary will be created at `./bin/grokipedia-mcp`.
-
-### Using Go Install
-
-```bash
-go install github.com/benoute/grokipedia-mcp/cmd/grokipedia-mcp@latest
-```
+The binary is `./grokipedia-mcp`.
 
 ## Usage
 
@@ -155,6 +173,15 @@ func main() {
 ### Page Options
 
 - `grokipedia.WithoutContent()` - Retrieve page metadata without full content
+
+## Development
+
+```bash
+make check   # gofmt check, go vet, go test -race, govulncheck (same as CI)
+make fix     # show `go fix` modernization suggestions (not applied)
+```
+
+Tagged pushes (`v*`) run CI, then publish static linux/darwin binaries to GitHub Releases. The tag is stamped into the binary with `-X main.version`.
 
 ## License
 
